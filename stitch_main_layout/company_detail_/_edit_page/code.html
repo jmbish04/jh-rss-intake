@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Panel - Edit Company</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13b6ec",
+              "background-light": "#f6f8f8",
+              "background-dark": "#101d22",
+              "surface-light": "#ffffff",
+              "surface-dark": "#182a31",
+              "text-light-primary": "#111618",
+              "text-dark-primary": "#f0f3f4",
+              "text-light-secondary": "#617f89",
+              "text-dark-secondary": "#9cb0b9",
+              "border-light": "#dbe3e6",
+              "border-dark": "#344c57",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark">
+<div class="flex flex-col justify-between flex-1 p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1U1WpxJfDNcxMP4vPomaxwGlsAqn-iZa1jeRQfV1NAyz6zascihdg4T-P1bP_NldK8UiRk5elheuiW2uReddkg2pDtSKToemDjWtAt6BPs7wdQTg75pvEpteY9YgydRoJqoGHmoFlGJOnbABy5DmGrNkfRtcs51P0c7h3VZ1j2J8hYlFZ3D_BsL1H_hdHl8VmDZu0B2QuZoPCOex0Pg2wchU5emwseOLubK3yhzijXo-T0cp7635YjqTqhRwcO2nohRzys1efOjgs");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal">Admin Panel</h1>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">admin@company.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">dashboard</span>
+<p class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined">apartment</span>
+<p class="text-sm font-medium leading-normal">Companies</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">work</span>
+<p class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Jobs</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">favorite</span>
+<p class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">System Health</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">group</span>
+<p class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Users</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">settings</span>
+<p class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">logout</span>
+<p class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-6 lg:p-10">
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<!-- Breadcrumbs and Page Heading -->
+<header>
+<div class="flex flex-wrap gap-2 pb-4">
+<a class="text-text-light-secondary dark:text-text-dark-secondary text-base font-medium leading-normal hover:text-primary" href="#">Dashboard</a>
+<span class="text-text-light-secondary dark:text-text-dark-secondary text-base font-medium leading-normal">/</span>
+<a class="text-text-light-secondary dark:text-text-dark-secondary text-base font-medium leading-normal hover:text-primary" href="#">Companies</a>
+<span class="text-text-light-secondary dark:text-text-dark-secondary text-base font-medium leading-normal">/</span>
+<span class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal">Acme Corporation</span>
+</div>
+<div class="flex flex-wrap justify-between gap-3">
+<h1 class="text-text-light-primary dark:text-text-dark-primary text-4xl font-black leading-tight tracking-[-0.033em]">Edit Company: Acme Corporation</h1>
+</div>
+</header>
+<!-- Company Details Form -->
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl">
+<form class="p-6 md:p-8 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">Company Name</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary h-14 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal" value="Acme Corporation"/>
+</label>
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">Website URL</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary h-14 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal" value="https://acme.com"/>
+</label>
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">HQ Location</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary h-14 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal" value="San Francisco, CA"/>
+</label>
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">Industry / Sector</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary h-14 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal" value="Software as a Service (SaaS)"/>
+</label>
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">Company Size</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary h-14 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal" value="501-1,000 employees"/>
+</label>
+</div>
+<div class="space-y-6">
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">Description</p>
+<textarea class="form-textarea flex w-full min-w-0 flex-1 resize-y overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary min-h-32 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal">Acme Corporation is a leading provider of innovative solutions for the modern enterprise, specializing in cloud-based software and analytics.</textarea>
+</label>
+<label class="flex flex-col">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal pb-2">Admin Notes</p>
+<textarea class="form-textarea flex w-full min-w-0 flex-1 resize-y overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark focus:border-primary dark:focus:border-primary min-h-24 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal" placeholder="Internal notes about the company..."></textarea>
+</label>
+</div>
+<div class="flex justify-end pt-4">
+<button class="flex items-center justify-center gap-2 h-12 px-6 rounded-lg bg-primary text-white text-base font-bold leading-normal transition-colors hover:bg-primary/90">Save Changes</button>
+</div>
+</form>
+</div>
+<!-- Extracted Jobs Section -->
+<div class="flex flex-col gap-4">
+<h2 class="text-text-light-primary dark:text-text-dark-primary text-2xl font-bold">Extracted Jobs</h2>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="border-b border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark">
+<tr>
+<th class="p-4 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary uppercase tracking-wider">Job Title</th>
+<th class="p-4 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary uppercase tracking-wider">Location</th>
+<th class="p-4 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary uppercase tracking-wider">Date Extracted</th>
+<th class="p-4 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr>
+<td class="p-4 text-text-light-primary dark:text-text-dark-primary font-medium">Senior Frontend Engineer</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">Remote</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">2023-10-26</td>
+<td class="p-4">
+<span class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-3 py-1 text-sm font-medium text-green-700 dark:text-green-300">Active</span>
+</td>
+</tr>
+<tr>
+<td class="p-4 text-text-light-primary dark:text-text-dark-primary font-medium">Product Manager, Analytics</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">San Francisco, CA</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">2023-10-24</td>
+<td class="p-4">
+<span class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-3 py-1 text-sm font-medium text-green-700 dark:text-green-300">Active</span>
+</td>
+</tr>
+<tr>
+<td class="p-4 text-text-light-primary dark:text-text-dark-primary font-medium">Lead DevOps Engineer</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">Austin, TX</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">2023-09-15</td>
+<td class="p-4">
+<span class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-3 py-1 text-sm font-medium text-red-700 dark:text-red-300">Expired</span>
+</td>
+</tr>
+<tr>
+<td class="p-4 text-text-light-primary dark:text-text-dark-primary font-medium">UI/UX Designer</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">Remote</td>
+<td class="p-4 text-text-light-secondary dark:text-text-dark-secondary">2023-09-12</td>
+<td class="p-4">
+<span class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-3 py-1 text-sm font-medium text-red-700 dark:text-red-300">Expired</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

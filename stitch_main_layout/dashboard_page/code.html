@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13b6ec",
+              "background-light": "#f6f8f8",
+              "background-dark": "#101d22",
+              "success": "#28A745",
+              "error": "#DC3545",
+              "info": "#17A2B8"
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex h-full grow">
+<!-- SideNavBar -->
+<aside class="flex-col justify-between bg-white dark:bg-background-dark/50 p-4 w-64 hidden lg:flex border-r border-gray-200 dark:border-gray-700">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUjv_TRNxbc8sD72TKp1hW0lI9NKIstK17b788ZQNWVZmRIvN-uwtvxJ6__jZ0Phdxvg5zLsVqcYGBXspwasyInRX4Vzf2g-FSB89zFHjrCIFJCYnN1doh8CAxZmYFUGbrrg9OTLpzugWCfeV0IA5yGtR85mq724B5AV-TE5hC5m5aMIRnJwceDIAGRjHdN6xRzXthCT_1ct2u1AuEn1KJb09xljtOrGBel9c5lNpPnVh-StU3qmW14mpaLDN-9aUX1CHrBEc5aQqo");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">Admin Panel</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">admin@example.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">apartment</span>
+<p class="text-sm font-medium leading-normal">Company Profiles</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">work</span>
+<p class="text-sm font-medium leading-normal">Jobs</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-4 sm:p-6 lg:p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-3 mb-8">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">System Dashboard</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">Monitor and manage key system operations.</p>
+</div>
+</div>
+<!-- Alert/Toast -->
+<div class="flex items-center p-4 mb-6 rounded-lg bg-success/10 text-success border border-success/20" id="health-alert">
+<span class="material-symbols-outlined mr-3">check_circle</span>
+<div class="text-sm font-medium">
+<strong>System Healthy:</strong> All services are operating normally.
+                        </div>
+</div>
+<!-- Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- System Health Card -->
+<div class="flex flex-col rounded-xl shadow-sm bg-white dark:bg-background-dark/50 border border-gray-200 dark:border-gray-700 p-6">
+<div class="flex flex-col gap-2 mb-4">
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">System Health</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">Checks the status of the database connection, API endpoints, and other critical services.</p>
+</div>
+<div class="mt-auto">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">science</span>
+<span class="truncate">Run Health Test</span>
+</button>
+</div>
+</div>
+<!-- RSS Sync Card -->
+<div class="flex flex-col rounded-xl shadow-sm bg-white dark:bg-background-dark/50 border border-gray-200 dark:border-gray-700 p-6">
+<div class="flex flex-col gap-2">
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">RSS Sync</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">Manually trigger the RSS feed synchronization or view the activity logs.</p>
+</div>
+<div class="flex flex-col gap-4 mt-6">
+<div class="flex items-center text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined mr-3 text-xl text-gray-400">update</span>
+<span class="font-medium mr-2">Last Run:</span>
+<span>2024-07-21 10:30 AM</span>
+</div>
+<div class="flex items-center text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined mr-3 text-xl text-gray-400">event</span>
+<span class="font-medium mr-2">Next Scheduled Run:</span>
+<span>2024-07-22 02:00 AM</span>
+</div>
+</div>
+<div class="mt-6 flex flex-col gap-4">
+<!-- Progress Bar -->
+<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">sync</span>
+<span class="truncate">Sync Manually</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-primary gap-2 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/10">
+<span class="material-symbols-outlined text-base">description</span>
+<span class="truncate">View Sync Logs</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
