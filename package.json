@@ -1,0 +1,19 @@
+{
+  "name": "jh-rss-intake",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply jh-rss-intake-db --remote && wrangler deploy",
+    "dev": "wrangler dev",
+    "start": "wrangler dev"
+  },
+  "dependencies": {
+    "hono": "^4.4.6",
+    "fast-xml-parser": "^4.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240620.0",
+    "typescript": "^5.5.2",
+    "wrangler": "^3.62.0"
+  }
+}

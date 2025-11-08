@@ -1,0 +1,30 @@
+name = "jh-rss-intake"
+main = "src/index.ts"
+compatibility_date = "2024-06-20"
+workers_dev = true
+
+# Cron Trigger for RSS feed syncing
+[triggers]
+crons = ["*/12 * * * *"]
+
+# Binding for D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "jh-rss-intake-db"
+database_id = "your-database-id-here" # Replace with your actual DB ID after creation
+
+# Binding for the Agent Enrichment Queue
+[[queues.producers]]
+queue = "agent_enrich_queue"
+binding = "AGENT_ENRICH_QUEUE"
+
+[[queues.consumers]]
+queue = "agent_enrich_queue"
+
+# Binding for Cloudflare AI
+[ai]
+binding = "AI"
+
+# Binding for Browser Rendering
+[browser]
+binding = "BROWSER"
